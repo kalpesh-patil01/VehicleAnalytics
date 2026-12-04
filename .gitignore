@@ -34,6 +34,12 @@ env/
 *.engine
 *.trt
 
+# Ignore all files and folders inside MediaMTX
+video-ingestion/mediamtx/*
+
+# Keep only README.md tracked by Git
+!video-ingestion/mediamtx/README.md
+
 # Python logs
 *.log
 logs/
