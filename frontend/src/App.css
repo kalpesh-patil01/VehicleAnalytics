@@ -1,0 +1,320 @@
+
+/* Additions for the interactive dashboard (keep your existing App.css). */
+/* Mobile-first responsive layout for the vehicle dashboard.
+   Breakpoints: 600px (large phone / small tablet), 900px (tablet), 1200px (desktop). */
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --muted: #5b6676;
+  --border: #d9dfe7;
+  --accent: #1f6feb;
+  --danger-bg: #fdecec;
+  --danger-text: #9b1c1c;
+  --gap: 0.75rem;
+  --page-pad: 0.75rem;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11161d;
+    --surface: #1a212b;
+    --text: #e8edf3;
+    --muted: #9aa6b5;
+    --border: #2b3441;
+    --accent: #5b9dff;
+    --danger-bg: #3a1c1c;
+    --danger-text: #ffb4b4;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+img,
+canvas,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* ---------- Page shell ---------- */
+
+.dashboard {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--page-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.dashboard-loading {
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.dashboard-header p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+}
+
+/* ---------- Refresh bar ---------- */
+
+.refresh-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.refresh-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.refresh-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px; /* comfortable touch target */
+}
+
+.refresh-option select {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  font: inherit;
+}
+
+.refresh-option input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.refresh-now {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.refresh-status {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 600px) {
+  .refresh-controls {
+    grid-template-columns: auto auto auto;
+    justify-content: start;
+    gap: 1rem;
+  }
+
+  .refresh-now {
+    grid-column: auto;
+    padding: 0 1rem;
+  }
+
+  .refresh-option select {
+    flex: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .refresh-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .refresh-status {
+    text-align: right;
+  }
+}
+
+/* ---------- Error + filter messages ---------- */
+
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-radius: var(--radius);
+}
+
+.error-retry,
+.filter-clear {
+  align-self: flex-start;
+  min-height: 40px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 600px) {
+  .error,
+  .filter-note {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .error-retry,
+  .filter-clear {
+    align-self: auto;
+  }
+}
+
+/* ---------- Stat cards ---------- */
+/* Phone: "Total" spans the full row, the 4 types sit in a 2x2 grid.
+   Tablet: 3 columns. Desktop: all 5 in a single row. */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.stats-grid > :first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats-grid > :first-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Chart + events ---------- */
+/* Stacked on phones/tablets, side by side on desktop. */
+
+.dashboard-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.panel {
+  min-width: 0; /* lets children shrink so nothing forces sideways scroll */
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Give the chart a predictable height at every screen size.
+   If VehicleChart uses Recharts' ResponsiveContainer, this height is what it fills. */
+.chart-panel {
+  min-height: 260px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll table {
+  width: 100%;
+  min-width: 480px; /* scrolls sideways inside the panel on small phones */
+  border-collapse: collapse;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gap: 1rem;
+    --page-pad: 1rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .chart-panel {
+    min-height: 320px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gap: 1.25rem;
+    --page-pad: 1.5rem;
+  }
+
+  .dashboard-main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .chart-panel {
+    position: sticky;
+    top: var(--page-pad);
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Machine Learning models and weights
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+
+# Python logs
+*.log
+logs/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Generated images and output
+runs/
+outputs/
+results/
+screenshots/
+
+# Django
+staticfiles/
+media/
+db.sqlite3
+
+# React / Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Build and cache
+.cache/
+.tmp/
+temp/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# DeepStream generated files
+*.so
+*.o
+*.a
+*.trt
